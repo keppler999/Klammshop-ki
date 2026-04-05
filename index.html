@@ -96,6 +96,15 @@
         .acc-content { max-height: 0; padding: 0 25px; overflow: hidden; transition: 0.5s ease; color: #666; }
         .acc-card.active .acc-content { max-height: 200px; padding-bottom: 25px; }
 
+        /* SECTION TEMOIGNAGES */
+        .testimonials { padding: 100px 10%; background: var(--white); text-align: center; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
+        .testimonial-card { padding: 40px; background: var(--cream); border-radius: 20px; border: 1px solid #eee; transition: 0.3s; }
+        .testimonial-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+        .testimonial-card i { color: var(--gold); font-size: 2rem; margin-bottom: 20px; }
+        .testimonial-card p { font-style: italic; color: #555; line-height: 1.6; }
+        .testimonial-card h5 { margin-top: 20px; font-weight: 600; color: var(--dark); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+
         .footer-main { background: var(--dark); color: #fff; padding: 100px 10% 40px; }
         .footer-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; margin-bottom: 80px; }
         
@@ -129,7 +138,7 @@
         }
     </style>
 </head>
-<body>
+    <body>
 
     <a href="https://wa.me/243846384444" class="whatsapp-float" target="_blank">
         <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
@@ -238,6 +247,30 @@
         </div>
     </section>
 
+    <section class="testimonials">
+        <div data-aos="fade-up">
+            <span class="subtitle">Témoignages</span>
+            <h2 class="section-title">Ce qu'ils disent de nous</h2>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="ph ph-quotes"></i>
+                <p>"Le service est impeccable et les perruques sont d'une qualité naturelle incroyable. Je recommande vivement !"</p>
+                <h5>Sarah M.</h5>
+            </div>
+            <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="ph ph-quotes"></i>
+                <p>"Ma lotion préférée se trouve chez KLAMM. Ma peau n'a jamais été aussi lumineuse."</p>
+                <h5>Naomi K.</h5>
+            </div>
+            <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="300">
+                <i class="ph ph-quotes"></i>
+                <p>"Une boutique de confiance à Kinshasa. L'accueil est chaleureux et les conseils sont experts."</p>
+                <h5>Priscille T.</h5>
+            </div>
+        </div>
+    </section>
+
     <footer class="footer-main">
         <div class="footer-grid">
             <div class="footer-info" data-aos="fade-right">
@@ -277,5 +310,5 @@
         };
     </script>
 </body>
-    </html>
-
+            </html>
+    
