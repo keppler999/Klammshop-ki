@@ -65,12 +65,13 @@
         .track-left { animation: scrollLeft 40s linear infinite; }
         .track-right { animation: scrollRight 40s linear infinite; }
 
+        /* Ajustement des cartes produits pour la visibilité mobile */
         .product-card { 
-            width: 350px; background: #151515; border-radius: 25px; overflow: hidden; 
-            border: 1px solid #222; transition: var(--transition); margin-right: 30px;
+            width: 320px; background: #151515; border-radius: 25px; overflow: hidden; 
+            border: 1px solid #222; transition: var(--transition); margin-right: 20px;
         }
         .product-card:hover { border-color: var(--gold); transform: translateY(-10px); }
-        .product-img { width: 100%; height: 350px; object-fit: cover; border-bottom: 1px solid #222; }
+        .product-img { width: 100%; height: 320px; object-fit: cover; border-bottom: 1px solid #222; }
         .product-info { padding: 25px; background: #1a1a1a; color: white; text-align: center; }
         .product-info h4 { color: var(--gold); font-size: 1.2rem; margin-bottom: 5px; }
         .product-info p { font-size: 0.8rem; opacity: 0.7; }
@@ -119,9 +120,15 @@
 
         .whatsapp-float { position: fixed; width: 65px; height: 65px; bottom: 40px; right: 40px; z-index: 9999; }
 
+        /* AJUSTEMENTS SPECIFIQUES MOBILE POUR LA TAILLE DES IMAGES */
         @media (max-width: 900px) {
             .footer-grid { grid-template-columns: 1fr; gap: 40px; }
-            .focus-section { grid-template-columns: 1fr; }
+            .focus-section { grid-template-columns: 1fr; padding: 60px 5%; }
+            .focus-img { height: 400px; } /* Réduction image focus sur mobile */
+            .product-card { width: 260px; } /* Réduction largeur cartes défilantes */
+            .product-img { height: 260px; } /* Réduction hauteur images défilantes */
+            .section-padding { padding: 60px 5%; }
+            .carousel-container { padding: 40px 0; gap: 20px; }
         }
     </style>
 </head>
@@ -154,7 +161,7 @@
             <p style="max-width: 700px; line-height: 1.8;">Chez KLAMM SHOP, chaque produit est pensé pour révéler la meilleure version de vous-même. Nos gammes de beauté combinent efficacité, douceur et résultats visibles pour sublimer votre peau et vos cheveux au quotidien.</p>
         </div>
     </section>
-     <div class="carousel-container">
+        <div class="carousel-container">
         <div class="carousel-track-wrapper track-left">
             <div class="product-card"><img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?q=80&w=400" class="product-img"><div class="product-info"><h4>Sérum Éclat</h4><p>Soin visage revitalisant</p></div></div>
             <div class="product-card"><img src="https://images.unsplash.com/photo-1552046122-03184de85e08?q=80&w=400" class="product-img"><div class="product-info"><h4>Lotion Soyeuse</h4><p>Hydratation intense 24h</p></div></div>
@@ -171,11 +178,6 @@
             <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%2010.jpg" class="product-img"><div class="product-info"><h4>Beauté</h4><p>Éclat Quotidien</p></div></div>
             <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%2013.jpg" class="product-img"><div class="product-info"><h4>Luxe</h4><p>Détails Raffinés</p></div></div>
             <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%202.jpg" class="product-img"><div class="product-info"><h4>Style</h4><p>Votre Identité</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%2015.jpg" class="product-img"><div class="product-info"><h4>Klamm</h4><p>Expertise Beauté</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%205.jpg" class="product-img"><div class="product-info"><h4>Soin</h4><p>Douceur Intense</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%209.jpg" class="product-img"><div class="product-info"><h4>Éclat</h4><p>Teint Parfait</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%207.jpg" class="product-img"><div class="product-info"><h4>Boutique</h4><p>Disponibles à Kinshasa</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%206.jpg" class="product-img"><div class="product-info"><h4>Accueil</h4><p>Service Clientèle</p></div></div>
         </div>
     </div>
 
@@ -231,19 +233,6 @@
             <div class="acc-header"><h3><i class="ph ph-sparkles"></i> Expérience complète</h3><i class="ph ph-caret-down"></i></div>
             <div class="acc-content"><p>De la skincare aux perruques, nous proposons une gamme cohérente pour sublimer chaque femme.</p></div>
         </div>
-        <div class="acc-card" onclick="this.classList.toggle('active')" data-aos="fade-up">
-            <div class="acc-header"><h3><i class="ph ph-handshake"></i> Relation de proximité</h3><i class="ph ph-caret-down"></i></div>
-            <div class="acc-content"><p>Nous restons à l’écoute de nos clientes pour offrir un service fiable et personnalisé.</p></div>
-        </div>
-    </section>
-
-    <section class="reviews-section">
-        <h2 class="section-title" style="color:white; text-align:center;">Ce qu'ils disaient</h2>
-        <div class="reviews-grid">
-            <div class="review-card" data-aos="fade-up"><div class="stars">★★★★★</div><p>“Ma peau est devenue beaucoup plus nette et lumineuse. KLAMM SHOP, c’est validé.”</p></div>
-            <div class="review-card" data-aos="fade-up"><div class="stars">★★★★★</div><p>“Les produits sont de très bonne qualité. On sent la différence dès le début.”</p></div>
-            <div class="review-card" data-aos="fade-up"><div class="stars">★★★★★</div><p>“J’ai commandé une perruque… rien à dire. Très naturelle et facile à coiffer.”</p></div>
-        </div>
     </section>
 
     <footer class="footer-main">
@@ -254,9 +243,6 @@
                 <h4>Nos Points de vente</h4>
                 <p><strong>GB :</strong> Promenade 2, Croisement avenue OUA/MASSAMBA<br>Tél : +243 817 227 777</p>
                 <p style="margin-top:15px;"><strong>Gombe :</strong> Kavali center, N10 Av. De l'équateur<br>Tél : +243 846 384 444</p>
-                <h4>Contact Direct</h4>
-                <p>Email : contact@klammshop.com</p>
-                <p>WhatsApp : +243 846 384 444</p>
                 <div class="social-links">
                     <a href="https://www.facebook.com/klammshop" target="_blank"><i class="ph-fill ph-facebook-logo"></i></a>
                     <a href="https://www.instagram.com/klammshop?igsh=MTFlOHptd3NuZGgyOQ==" target="_blank"><i class="ph-fill ph-instagram-logo"></i></a>
@@ -288,7 +274,6 @@
         };
     </script>
 </body>
-</html>
-
-  
+            </html>
+            
     
