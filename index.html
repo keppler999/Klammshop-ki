@@ -60,15 +60,18 @@
         .subtitle { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); display: block; margin-bottom: 10px; }
         .section-title { font-size: 2.5rem; margin-bottom: 30px; line-height: 1.2; }
 
-        .carousel-container { padding: 80px 0; background: var(--dark); overflow: hidden; display: flex; flex-direction: column; gap: 40px; }
+        .carousel-container { padding: 80px 0; background: var(--dark); overflow-x: auto; display: flex; flex-direction: column; gap: 40px; scrollbar-width: none; -ms-overflow-style: none; }
+        .carousel-container::-webkit-scrollbar { display: none; }
+        
         .carousel-track-wrapper { display: flex; width: max-content; }
         .track-left { animation: scrollLeft 40s linear infinite; }
         .track-right { animation: scrollRight 40s linear infinite; }
+        .carousel-track-wrapper:hover { animation-play-state: paused; }
 
-        /* Ajustement des cartes produits pour la visibilité mobile */
         .product-card { 
             width: 320px; background: #151515; border-radius: 25px; overflow: hidden; 
             border: 1px solid #222; transition: var(--transition); margin-right: 20px;
+            flex-shrink: 0;
         }
         .product-card:hover { border-color: var(--gold); transform: translateY(-10px); }
         .product-img { width: 100%; height: 320px; object-fit: cover; border-bottom: 1px solid #222; }
@@ -93,11 +96,6 @@
         .acc-content { max-height: 0; padding: 0 25px; overflow: hidden; transition: 0.5s ease; color: #666; }
         .acc-card.active .acc-content { max-height: 200px; padding-bottom: 25px; }
 
-        .reviews-section { background: var(--dark); color: white; padding: 100px 5%; }
-        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .review-card { background: #111; padding: 30px; border-left: 3px solid var(--gold); }
-        .stars { color: var(--gold); margin-bottom: 10px; }
-        
         .footer-main { background: var(--dark); color: #fff; padding: 100px 10% 40px; }
         .footer-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; margin-bottom: 80px; }
         
@@ -120,13 +118,12 @@
 
         .whatsapp-float { position: fixed; width: 65px; height: 65px; bottom: 40px; right: 40px; z-index: 9999; }
 
-        /* AJUSTEMENTS SPECIFIQUES MOBILE POUR LA TAILLE DES IMAGES */
         @media (max-width: 900px) {
             .footer-grid { grid-template-columns: 1fr; gap: 40px; }
             .focus-section { grid-template-columns: 1fr; padding: 60px 5%; }
-            .focus-img { height: 400px; } /* Réduction image focus sur mobile */
-            .product-card { width: 260px; } /* Réduction largeur cartes défilantes */
-            .product-img { height: 260px; } /* Réduction hauteur images défilantes */
+            .focus-img { height: 400px; }
+            .product-card { width: 260px; }
+            .product-img { height: 260px; }
             .section-padding { padding: 60px 5%; }
             .carousel-container { padding: 40px 0; gap: 20px; }
         }
@@ -161,14 +158,18 @@
             <p style="max-width: 700px; line-height: 1.8;">Chez KLAMM SHOP, chaque produit est pensé pour révéler la meilleure version de vous-même. Nos gammes de beauté combinent efficacité, douceur et résultats visibles pour sublimer votre peau et vos cheveux au quotidien.</p>
         </div>
     </section>
-        <div class="carousel-container">
+
+    <div class="carousel-container">
         <div class="carousel-track-wrapper track-left">
-            <div class="product-card"><img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?q=80&w=400" class="product-img"><div class="product-info"><h4>Sérum Éclat</h4><p>Soin visage revitalisant</p></div></div>
-            <div class="product-card"><img src="https://images.unsplash.com/photo-1552046122-03184de85e08?q=80&w=400" class="product-img"><div class="product-info"><h4>Lotion Soyeuse</h4><p>Hydratation intense 24h</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%206.jpg" class="product-img"><div class="product-info"><h4>Perruque HD</h4><p>Lace front naturelle</p></div></div>
-            <div class="product-card"><img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=400" class="product-img"><div class="product-info"><h4>Huile Précieuse</h4><p>Croissance & Brillance</p></div></div>
-            <div class="product-card"><img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?q=80&w=400" class="product-img"><div class="product-info"><h4>Sérum Éclat</h4><p>Soin visage revitalisant</p></div></div>
-            <div class="product-card"><img src="https://images.unsplash.com/photo-1552046122-03184de85e08?q=80&w=400" class="product-img"><div class="product-info"><h4>Lotion Soyeuse</h4><p>Hydratation intense 24h</p></div></div>
+            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%2013.jpg" class="product-img"><div class="product-info"><h4>Luxe</h4><p>Détails Raffinés</p></div></div>
+            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%206.jpg" class="product-img"><div class="product-info"><h4>Éclat</h4><p>Teint Parfait</p></div></div>
+            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%2011.jpg" class="product-img"><div class="product-info"><h4>Perfection</h4><p>Soin Intense</p></div></div>
+            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%204.jpg" class="product-img"><div class="product-info"><h4>Douceur</h4><p>Hydratation</p></div></div>
+            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%202.jpg" class="product-img"><div class="product-info"><h4>Style</h4><p>Votre Identité</p></div></div>
+            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%209.jpg" class="product-img"><div class="product-info"><h4>Charme</h4><p>Soin Quotidien</p></div></div>
+            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%2014.jpg" class="product-img"><div class="product-info"><h4>Klamm Shop</h4><p>Collection Boutique</p></div></div>
+            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%2013.jpg" class="product-img"></div>
+            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%206.jpg" class="product-img"></div>
         </div>
 
         <div class="carousel-track-wrapper track-right">
@@ -191,11 +192,13 @@
             <div class="focus-text-box">
                 <p>Nos perruques naturelles offrent un rendu réaliste et sophistiqué :</p>
                 <ul style="list-style:none; margin: 20px 0;">
-                    <li><i class="ph ph-check" style="color:var(--gold);"></i> Aspect naturel et texture douce</li>
-                    <li><i class="ph ph-check" style="color:var(--gold);"></i> Confort au port quotidien</li>
-                    <li><i class="ph ph-check" style="color:var(--gold);"></i> Faciles à coiffer</li>
+                    <li style="margin-bottom: 10px;"><i class="ph ph-sparkles" style="color:var(--gold); margin-right: 10px;"></i> Aspect naturel et texture douce</li>
+                    <li style="margin-bottom: 10px;"><i class="ph ph-heart" style="color:var(--gold); margin-right: 10px;"></i> Confort au port quotidien</li>
+                    <li style="margin-bottom: 10px;"><i class="ph ph-magic-wand" style="color:var(--gold); margin-right: 10px;"></i> Faciles à coiffer</li>
                 </ul>
-                <p><strong>KLAMM SHOP – Sublimez votre beauté sans compromis.</strong></p>
+                <p style="font-family: 'Dancing Script', cursive; font-size: 1.5rem; color: var(--gold); margin-top: 15px;">
+                    KLAMM SHOP — Sublimez votre beauté sans compromis
+                </p>
             </div>
         </div>
     </section>
@@ -274,6 +277,5 @@
         };
     </script>
 </body>
-            </html>
-            
-    
+    </html>
+
