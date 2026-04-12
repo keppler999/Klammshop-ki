@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KLAMM SHOP | Beauté & Confiance</title>
+    <title id="meta-title">KLAMM SHOP | Beauté & Confiance</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -42,15 +42,15 @@
         }
         .hero-content { z-index: 2; padding: 0 20px; color: white; }
         .hero-content h1 { 
-            font-size: clamp(3rem, 8vw, 6rem); 
+            font-size: clamp(2.5rem, 8vw, 6rem); 
             color: transparent;
             -webkit-text-stroke: 1px var(--gold);
             text-transform: uppercase;
-            letter-spacing: 10px;
+            letter-spacing: 5px;
         }
         .feminine-slogan {
             font-family: 'Dancing Script', cursive;
-            font-size: 2.5rem;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
             color: var(--gold);
             margin-top: 20px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
@@ -58,7 +58,7 @@
 
         .section-padding { padding: 100px 10%; }
         .subtitle { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); display: block; margin-bottom: 10px; }
-        .section-title { font-size: 2.5rem; margin-bottom: 30px; line-height: 1.2; }
+        .section-title { font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 30px; line-height: 1.2; }
 
         .carousel-container { padding: 80px 0; background: var(--dark); overflow-x: auto; display: flex; flex-direction: column; gap: 40px; scrollbar-width: none; -ms-overflow-style: none; }
         .carousel-container::-webkit-scrollbar { display: none; }
@@ -66,86 +66,61 @@
         .carousel-track-wrapper { display: flex; width: max-content; }
         .track-left { animation: scrollLeft 40s linear infinite; }
         .track-right { animation: scrollRight 40s linear infinite; }
-        .carousel-track-wrapper:hover { animation-play-state: paused; }
 
         .product-card { 
-            width: 320px; background: #151515; border-radius: 25px; overflow: hidden; 
+            width: 300px; background: #151515; border-radius: 25px; overflow: hidden; 
             border: 1px solid #222; transition: var(--transition); margin-right: 20px;
             flex-shrink: 0;
         }
-        .product-card:hover { border-color: var(--gold); transform: translateY(-10px); }
-        .product-img { width: 100%; height: 320px; object-fit: cover; border-bottom: 1px solid #222; }
+        .product-img { width: 100%; height: 300px; object-fit: cover; border-bottom: 1px solid #222; }
         .product-info { padding: 25px; background: #1a1a1a; color: white; text-align: center; }
-        .product-info h4 { color: var(--gold); font-size: 1.2rem; margin-bottom: 5px; }
-        .product-info p { font-size: 0.8rem; opacity: 0.7; }
+        .product-info h4 { color: var(--gold); font-size: 1.2rem; }
 
         @keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         @keyframes scrollRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
 
-        .focus-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; padding: 100px 10%; }
-        .focus-img-wrapper { 
-            padding: 20px; border: 1px solid var(--gold); border-radius: 30px; 
-            background: var(--cream); position: relative;
-        }
-        .focus-img { width: 100%; height: 600px; object-fit: cover; border-radius: 20px; display: block; box-shadow: 20px 20px 0px var(--dark); }
-        .focus-text-box { padding: 40px; border: 1px solid #eee; border-radius: 20px; background: white; margin-top: 20px; }
-
-        .quality-section { background: var(--cream); padding: 100px 10%; }
-        .acc-card { background: white; border-radius: 15px; margin-bottom: 15px; border: 1px solid #e0e0e0; overflow: hidden; }
-        .acc-header { padding: 25px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.3s; }
-        .acc-content { max-height: 0; padding: 0 25px; overflow: hidden; transition: 0.5s ease; color: #666; }
-        .acc-card.active .acc-content { max-height: 200px; padding-bottom: 25px; }
-
-        /* SECTION TEMOIGNAGES */
-        .testimonials { padding: 100px 10%; background: var(--white); text-align: center; }
-        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
-        .testimonial-card { padding: 40px; background: var(--cream); border-radius: 20px; border: 1px solid #eee; transition: 0.3s; }
-        .testimonial-card:hover { transform: translateY(-5px); border-color: var(--gold); }
-        .testimonial-card i { color: var(--gold); font-size: 2rem; margin-bottom: 20px; }
-        .testimonial-card p { font-style: italic; color: #555; line-height: 1.6; }
-        .testimonial-card h5 { margin-top: 20px; font-weight: 600; color: var(--dark); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        .focus-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding: 100px 10%; }
+        .focus-img-wrapper { padding: 15px; border: 1px solid var(--gold); border-radius: 30px; background: var(--cream); position: relative; }
+        .focus-img { width: 100%; height: 500px; object-fit: cover; border-radius: 20px; display: block; box-shadow: 15px 15px 0px var(--dark); }
+        .focus-text-box { padding: 30px; border: 1px solid #eee; border-radius: 20px; background: white; margin-top: 20px; }
 
         .footer-main { background: var(--dark); color: #fff; padding: 100px 10% 40px; }
-        .footer-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; margin-bottom: 80px; }
+        .footer-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; margin-bottom: 80px; }
         
-        .contact-form { background: #111; padding: 40px; border-radius: 20px; border: 1px solid #222; }
-        .contact-form h3 { color: var(--gold); margin-bottom: 25px; font-size: 1.8rem; }
-        .form-group { margin-bottom: 20px; }
-        .form-group input, .form-group textarea {
-            width: 100%; padding: 15px; background: #000; border: 1px solid #333; color: white; border-radius: 8px; outline: none; transition: 0.3s;
-        }
-        .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
-        .submit-btn { width: 100%; padding: 15px; background: var(--gold); border: none; color: white; font-weight: bold; cursor: pointer; border-radius: 8px; text-transform: uppercase; letter-spacing: 2px; }
-
-        .footer-info h4 { color: var(--gold); margin-top: 30px; margin-bottom: 15px; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; }
-        .footer-info p { opacity: 0.7; line-height: 1.6; margin-bottom: 5px; font-size: 0.9rem; }
-        .social-links { display: flex; gap: 20px; margin-top: 30px; }
-        .social-links a { font-size: 1.5rem; color: #fff; transition: 0.3s; }
-        .social-links a:hover { color: var(--gold); transform: translateY(-5px); }
-
         .footer-bottom { border-top: 1px solid #222; padding-top: 40px; text-align: center; font-size: 0.7rem; opacity: 0.5; letter-spacing: 1px; }
+        .admin-link { color: inherit; text-decoration: none; cursor: pointer; }
 
         .whatsapp-float { position: fixed; width: 65px; height: 65px; bottom: 40px; right: 40px; z-index: 9999; }
 
+        /* --- ADMIN PANEL STYLE --- */
+        #admin-panel {
+            position: fixed; top: 0; right: -400px; width: 380px; height: 100vh;
+            background: #fff; z-index: 10001; box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+            transition: 0.5s; overflow-y: auto; padding: 25px; font-family: 'Inter', sans-serif; color: #333;
+        }
+        #admin-panel.open { right: 0; }
+        .admin-field { margin-bottom: 20px; }
+        .admin-field label { display: block; font-size: 11px; font-weight: bold; margin-bottom: 5px; color: var(--gold); text-transform: uppercase; }
+        .admin-field input, .admin-field textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9; }
+        .admin-btn { background: var(--gold); color: white; border: none; padding: 15px; width: 100%; cursor: pointer; margin-top: 10px; border-radius: 8px; font-weight: bold; }
+        
         @media (max-width: 900px) {
-            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
-            .focus-section { grid-template-columns: 1fr; padding: 60px 5%; }
-            .focus-img { height: 400px; }
-            .product-card { width: 260px; }
-            .product-img { height: 260px; }
+            .footer-grid, .focus-section { grid-template-columns: 1fr; }
             .section-padding { padding: 60px 5%; }
-            .carousel-container { padding: 40px 0; gap: 20px; }
+            .focus-img { height: 350px; }
+            header .logo { font-size: 1.1rem; }
+            .whatsapp-float { width: 50px; height: 50px; bottom: 20px; right: 20px; }
         }
     </style>
 </head>
-    <body>
+<body>
 
-    <a href="https://wa.me/243846384444" class="whatsapp-float" target="_blank">
+    <a href="https://wa.me/243846384444" id="wa-link" class="whatsapp-float" target="_blank">
         <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
     </a>
 
     <header id="navbar">
-        <div class="logo">KLAMM SHOP</div>
+        <div class="logo editable-text" data-key="siteName">KLAMM SHOP</div>
         <nav><i class="ph ph-dots-nine" style="font-size: 2rem; cursor: pointer; color: white;"></i></nav>
     </header>
 
@@ -154,161 +129,154 @@
             <source src="https://player.vimeo.com/external/494451401.sd.mp4?s=541893c046e7f805a5a22830f0f354f386927909&profile_id=165&oauth2_token_id=57447761" type="video/mp4">
         </video>
         <div class="hero-content">
-            <p data-aos="fade-down" style="letter-spacing: 5px;">BIENVENUE CHEZ</p>
-            <h1 data-aos="zoom-in">KLAMM SHOP</h1>
-            <p class="feminine-slogan" data-aos="fade-up">Votre Oasis de beauté</p>
-        </div>
-    </section>
-
-    <section class="section-padding">
-        <div data-aos="fade-right">
-            <span class="subtitle">Découvrez nos gammes de produits</span>
-            <h2 class="section-title">L’alliance parfaite entre <br>beauté et confiance</h2>
-            <p style="max-width: 700px; line-height: 1.8;">Chez KLAMM SHOP, chaque produit est pensé pour révéler la meilleure version de vous-même. Nos gammes de beauté combinent efficacité, douceur et résultats visibles pour sublimer votre peau et vos cheveux au quotidien.</p>
-        </div>
-    </section>
-
-    <div class="carousel-container">
-        <div class="carousel-track-wrapper track-left">
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%2013.jpg" class="product-img"><div class="product-info"><h4>Luxe</h4><p>Détails Raffinés</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%206.jpg" class="product-img"><div class="product-info"><h4>Éclat</h4><p>Teint Parfait</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%2011.jpg" class="product-img"><div class="product-info"><h4>Perfection</h4><p>Soin Intense</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%204.jpg" class="product-img"><div class="product-info"><h4>Douceur</h4><p>Hydratation</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%202.jpg" class="product-img"><div class="product-info"><h4>Style</h4><p>Votre Identité</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%209.jpg" class="product-img"><div class="product-info"><h4>Charme</h4><p>Soin Quotidien</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%2014.jpg" class="product-img"><div class="product-info"><h4>Klamm Shop</h4><p>Collection Boutique</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%2013.jpg" class="product-img"></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%206.jpg" class="product-img"></div>
-        </div>
-
-        <div class="carousel-track-wrapper track-right">
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%2014.jpg" class="product-img"><div class="product-info"><h4>Klamm Shop</h4><p>Collection Boutique</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%208.jpg" class="product-img"><div class="product-info"><h4>Élégance</h4><p>Sélection Premium</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%2012.jpg" class="product-img"><div class="product-info"><h4>Pureté</h4><p>Soins Naturels</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%2010.jpg" class="product-img"><div class="product-info"><h4>Beauté</h4><p>Éclat Quotidien</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%2013.jpg" class="product-img"><div class="product-info"><h4>Luxe</h4><p>Détails Raffinés</p></div></div>
-            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%202.jpg" class="product-img"><div class="product-info"><h4>Style</h4><p>Votre Identité</p></div></div>
-        </div>
-    </div>
-
-    <section class="focus-section">
-        <div class="focus-img-wrapper" data-aos="fade-right">
-            <img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%206.jpg" class="focus-img" alt="Perruque de luxe">
-        </div>
-        <div data-aos="fade-left">
-            <span class="subtitle">Perruques naturelles</span>
-            <h2 class="section-title">Élégance de KLAMM SHOP</h2>
-            <div class="focus-text-box">
-                <p>Nos perruques naturelles offrent un rendu réaliste et sophistiqué :</p>
-                <ul style="list-style:none; margin: 20px 0;">
-                    <li style="margin-bottom: 10px;"><i class="ph ph-sparkles" style="color:var(--gold); margin-right: 10px;"></i> Aspect naturel et texture douce</li>
-                    <li style="margin-bottom: 10px;"><i class="ph ph-heart" style="color:var(--gold); margin-right: 10px;"></i> Confort au port quotidien</li>
-                    <li style="margin-bottom: 10px;"><i class="ph ph-magic-wand" style="color:var(--gold); margin-right: 10px;"></i> Faciles à coiffer</li>
-                </ul>
-                <p style="font-family: 'Dancing Script', cursive; font-size: 1.5rem; color: var(--gold); margin-top: 15px;">
-                    KLAMM SHOP — Sublimez votre beauté sans compromis
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section class="focus-section" style="background: var(--dark); color: white;">
-        <div data-aos="fade-right">
-            <span class="subtitle">Votre charme</span>
-            <h2 class="section-title" style="color:white;">Lotion de beauté</h2>
-            <div class="focus-text-box" style="background:#151515; border:none; color:#ccc;">
-                <p>La lotion KLAMM SHOP incarne l’équilibre parfait entre soin délicat et efficacité visible.</p>
-                <p style="margin-top:15px;">Texture fine, pénétration rapide pour réveiller l’éclat naturel du teint.</p>
-                <p style="margin-top:15px; color:var(--gold);">Un geste discret. Un résultat remarquable.</p>
-            </div>
-        </div>
-        <div class="focus-img-wrapper" style="background:var(--gold); border:none;" data-aos="fade-left">
-            <img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%204.jpg" class="focus-img" style="box-shadow: 20px 20px 0px var(--white);">
-        </div>
-    </section>
-
-    <section class="quality-section">
-        <h2 style="text-align:center; margin-bottom:60px;">Notre Engagement</h2>
-        <div class="acc-card" onclick="this.classList.toggle('active')" data-aos="fade-up">
-            <div class="acc-header"><h3><i class="ph ph-selection-all"></i> Produits sélectionnés</h3><i class="ph ph-caret-down"></i></div>
-            <div class="acc-content"><p>Chaque article est choisi avec exigence pour garantir efficacité, sécurité et résultats visibles.</p></div>
-        </div>
-        <div class="acc-card" onclick="this.classList.toggle('active')" data-aos="fade-up">
-            <div class="acc-header"><h3><i class="ph ph-users-three"></i> Clients satisfaits</h3><i class="ph ph-caret-down"></i></div>
-            <div class="acc-content"><p>De nombreuses clientes nous font déjà confiance pour leurs soins de peau et de cheveux.</p></div>
-        </div>
-        <div class="acc-card" onclick="this.classList.toggle('active')" data-aos="fade-up">
-            <div class="acc-header"><h3><i class="ph ph-seal-check"></i> Qualité constante</h3><i class="ph ph-caret-down"></i></div>
-            <div class="acc-content"><p>Nous privilégions des produits reconnus pour leur performance adaptés aux besoins réels.</p></div>
-        </div>
-        <div class="acc-card" onclick="this.classList.toggle('active')" data-aos="fade-up">
-            <div class="acc-header"><h3><i class="ph ph-sparkles"></i> Expérience complète</h3><i class="ph ph-caret-down"></i></div>
-            <div class="acc-content"><p>De la skincare aux perruques, nous proposons une gamme cohérente pour sublimer chaque femme.</p></div>
-        </div>
-    </section>
-
-    <section class="testimonials">
-        <div data-aos="fade-up">
-            <span class="subtitle">Témoignages</span>
-            <h2 class="section-title">Ce qu'ils disent de nous</h2>
-        </div>
-        <div class="testimonial-grid">
-            <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="100">
-                <i class="ph ph-quotes"></i>
-                <p>"Le service est impeccable et les perruques sont d'une qualité naturelle incroyable. Je recommande vivement !"</p>
-                <h5>Sarah M.</h5>
-            </div>
-            <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="200">
-                <i class="ph ph-quotes"></i>
-                <p>"Ma lotion préférée se trouve chez KLAMM. Ma peau n'a jamais été aussi lumineuse."</p>
-                <h5>Naomi K.</h5>
-            </div>
-            <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="300">
-                <i class="ph ph-quotes"></i>
-                <p>"Une boutique de confiance à Kinshasa. L'accueil est chaleureux et les conseils sont experts."</p>
-                <h5>Priscille T.</h5>
-            </div>
+            <h1 data-aos="zoom-in" class="editable-text" data-key="heroTitle">KLAMM SHOP</h1>
+            <p class="feminine-slogan editable-text" data-key="heroSlogan" data-aos="fade-up">Votre Oasis de beauté</p>
         </div>
     </section>
 
     <footer class="footer-main">
         <div class="footer-grid">
-            <div class="footer-info" data-aos="fade-right">
-                <div class="logo">KLAMM SHOP</div>
-                <p style="margin-top: 20px;">Depuis 2012, nous sublimons votre beauté avec exigence.</p>
+            <div class="footer-info">
+                <div class="logo editable-text" data-key="siteName">KLAMM SHOP</div>
+                <p class="editable-text" data-key="footerDesc">Depuis 2012, nous sublimons votre beauté avec exigence.</p>
                 <h4>Nos Points de vente</h4>
-                <p><strong>GB :</strong> Promenade 2, Croisement avenue OUA/MASSAMBA<br>Tél : +243 817 227 777</p>
-                <p style="margin-top:15px;"><strong>Gombe :</strong> Kavali center, N10 Av. De l'équateur<br>Tél : +243 846 384 444</p>
-                <div class="social-links">
-                    <a href="https://www.facebook.com/klammshop" target="_blank"><i class="ph-fill ph-facebook-logo"></i></a>
-                    <a href="https://www.instagram.com/klammshop?igsh=MTFlOHptd3NuZGgyOQ==" target="_blank"><i class="ph-fill ph-instagram-logo"></i></a>
-                    <a href="https://www.tiktok.com/@klammshop" target="_blank"><i class="ph-fill ph-tiktok-logo"></i></a>
+                <div class="editable-text" data-key="addressHtml">
+                    <p><strong>GB :</strong> Promenade 2, Croisement avenue OUA/MASSAMBA<br>Tél : +243 817 227 777</p>
                 </div>
             </div>
-            <div class="contact-form" data-aos="fade-left">
-                <h3>Écrivez-nous</h3>
+            <div class="contact-form">
+                <h3 class="editable-text" data-key="contactTitle">Écrivez-nous</h3>
                 <form>
-                    <div class="form-group"><input type="text" placeholder="Votre Nom complet" required></div>
-                    <div class="form-group"><input type="email" placeholder="Votre Email" required></div>
-                    <div class="form-group"><textarea rows="5" placeholder="Votre Message"></textarea></div>
+                    <div class="form-group"><input type="text" placeholder="Nom complet"></div>
+                    <div class="form-group"><textarea rows="3" placeholder="Message"></textarea></div>
                     <button type="submit" class="submit-btn">Envoyer</button>
                 </form>
             </div>
         </div>
         <div class="footer-bottom">
-            &copy; 2026 KLAMM SHOP since 2012, designed by Spirale Design
+            &copy; <span class="editable-text" data-key="siteName">KLAMM SHOP</span> since 2012, by 
+            <span class="admin-link" onclick="openAdmin()">SPIRALE AGENCE</span>
         </div>
     </footer>
+
+    <div id="admin-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+            <h2 style="font-family:'Playfair Display';">Gestion Site</h2>
+            <i class="ph ph-x" style="cursor:pointer; font-size:1.5rem;" onclick="closeAdmin()"></i>
+        </div>
+        
+        <div class="admin-field">
+            <label>GitHub Token (Gist)</label>
+            <input type="password" id="gist-token-input" placeholder="ghp_xxxx">
+        </div>
+
+        <div id="dynamic-fields"></div>
+
+        <button class="admin-btn" onclick="saveData()">Mettre à jour le site</button>
+        <button class="admin-btn" style="background:#000; margin-top:5px;" onclick="changePassword()">Modifier mot de passe</button>
+    </div>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init({ duration: 1000, once: false });
+
+        let siteData = {
+            siteName: "KLAMM SHOP",
+            heroTitle: "KLAMM SHOP",
+            heroSlogan: "Votre Oasis de beauté",
+            footerDesc: "Depuis 2012, nous sublimons votre beauté.",
+            addressHtml: "<p>GB : Promenade 2... Tél : +243...</p>",
+            whatsapp: "243846384444",
+            contactTitle: "Écrivez-nous"
+        };
+
+        const GIST_ID = "ed78d2e2f5caa0b54c43ebe2d7c87f42";
+        
+        // Initialisation mot de passe si vide
+        if(!localStorage.getItem('admin_pass')) localStorage.setItem('admin_pass', '0000');
+
+        async function loadData() {
+            try {
+                const res = await fetch(`https://api.github.com/gists/${GIST_ID}`);
+                const gist = await res.json();
+                siteData = JSON.parse(gist.files["klamm_data.json"].content);
+                renderSite();
+            } catch (e) { renderSite(); }
+        }
+
+        function renderSite() {
+            document.querySelectorAll('.editable-text').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if(siteData[key]) el.innerHTML = siteData[key];
+            });
+            document.getElementById('wa-link').href = `https://wa.me/${siteData.whatsapp}`;
+        }
+
+        function openAdmin() {
+            const pass = localStorage.getItem('admin_pass');
+            const input = prompt("Mot de passe SPIRALE AGENCE :");
+            if(input === pass) {
+                document.getElementById('admin-panel').classList.add('open');
+                buildAdminForm();
+            } else { alert("Accès non autorisé."); }
+        }
+
+        function closeAdmin() {
+            document.getElementById('admin-panel').classList.remove('open');
+        }
+
+        function buildAdminForm() {
+            const container = document.getElementById('dynamic-fields');
+            container.innerHTML = "";
+            document.getElementById('gist-token-input').value = localStorage.getItem('klamm_token') || "";
+
+            for(let key in siteData) {
+                const div = document.createElement('div');
+                div.className = "admin-field";
+                div.innerHTML = `
+                    <label>${key}</label>
+                    ${key.length > 15 ? `<textarea id="input-${key}">${siteData[key]}</textarea>` : `<input type="text" id="input-${key}" value="${siteData[key]}">`}
+                `;
+                container.appendChild(div);
+            }
+        }
+
+        async function saveData() {
+            const token = document.getElementById('gist-token-input').value;
+            if(!token) return alert("Token requis.");
+            localStorage.setItem('klamm_token', token);
+
+            for(let key in siteData) {
+                siteData[key] = document.getElementById(`input-${key}`).value;
+            }
+
+            const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
+                method: 'PATCH',
+                headers: { 'Authorization': `token ${token}` },
+                body: JSON.stringify({
+                    files: { "klamm_data.json": { content: JSON.stringify(siteData, null, 2) } }
+                })
+            });
+
+            if(res.ok) { alert("Site mis à jour !"); location.reload(); }
+            else { alert("Erreur GitHub (Vérifiez le token)"); }
+        }
+
+        function changePassword() {
+            const newP = prompt("Nouveau mot de passe :");
+            if(newP) {
+                localStorage.setItem('admin_pass', newP);
+                alert("Mot de passe mis à jour.");
+            }
+        }
+
         window.onscroll = function() {
             const nav = document.getElementById('navbar');
             if (window.pageYOffset > 50) nav.classList.add("scrolled");
             else nav.classList.remove("scrolled");
         };
+
+        loadData();
     </script>
 </body>
-            </html>
-    
+</html>
