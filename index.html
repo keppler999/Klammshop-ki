@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="meta-title">KLAMM SHOP | Beauté & Confiance</title>
+    <title>KLAMM SHOP | Beauté & Confiance</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -42,15 +42,15 @@
         }
         .hero-content { z-index: 2; padding: 0 20px; color: white; }
         .hero-content h1 { 
-            font-size: clamp(2.5rem, 8vw, 6rem); 
+            font-size: clamp(3rem, 8vw, 6rem); 
             color: transparent;
             -webkit-text-stroke: 1px var(--gold);
             text-transform: uppercase;
-            letter-spacing: 5px;
+            letter-spacing: 10px;
         }
         .feminine-slogan {
             font-family: 'Dancing Script', cursive;
-            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-size: 2.5rem;
             color: var(--gold);
             margin-top: 20px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
@@ -58,7 +58,7 @@
 
         .section-padding { padding: 100px 10%; }
         .subtitle { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); display: block; margin-bottom: 10px; }
-        .section-title { font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 30px; line-height: 1.2; }
+        .section-title { font-size: 2.5rem; margin-bottom: 30px; line-height: 1.2; }
 
         .carousel-container { padding: 80px 0; background: var(--dark); overflow-x: auto; display: flex; flex-direction: column; gap: 40px; scrollbar-width: none; -ms-overflow-style: none; }
         .carousel-container::-webkit-scrollbar { display: none; }
@@ -66,61 +66,85 @@
         .carousel-track-wrapper { display: flex; width: max-content; }
         .track-left { animation: scrollLeft 40s linear infinite; }
         .track-right { animation: scrollRight 40s linear infinite; }
+        .carousel-track-wrapper:hover { animation-play-state: paused; }
 
         .product-card { 
-            width: 300px; background: #151515; border-radius: 25px; overflow: hidden; 
+            width: 320px; background: #151515; border-radius: 25px; overflow: hidden; 
             border: 1px solid #222; transition: var(--transition); margin-right: 20px;
             flex-shrink: 0;
         }
-        .product-img { width: 100%; height: 300px; object-fit: cover; border-bottom: 1px solid #222; }
+        .product-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+        .product-img { width: 100%; height: 320px; object-fit: cover; border-bottom: 1px solid #222; }
         .product-info { padding: 25px; background: #1a1a1a; color: white; text-align: center; }
-        .product-info h4 { color: var(--gold); font-size: 1.2rem; }
+        .product-info h4 { color: var(--gold); font-size: 1.2rem; margin-bottom: 5px; }
+        .product-info p { font-size: 0.8rem; opacity: 0.7; }
 
         @keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         @keyframes scrollRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
 
-        .focus-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding: 100px 10%; }
-        .focus-img-wrapper { padding: 15px; border: 1px solid var(--gold); border-radius: 30px; background: var(--cream); position: relative; }
-        .focus-img { width: 100%; height: 500px; object-fit: cover; border-radius: 20px; display: block; box-shadow: 15px 15px 0px var(--dark); }
-        .focus-text-box { padding: 30px; border: 1px solid #eee; border-radius: 20px; background: white; margin-top: 20px; }
+        .focus-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; padding: 100px 10%; }
+        .focus-img-wrapper { 
+            padding: 20px; border: 1px solid var(--gold); border-radius: 30px; 
+            background: var(--cream); position: relative;
+        }
+        .focus-img { width: 100%; height: 600px; object-fit: cover; border-radius: 20px; display: block; box-shadow: 20px 20px 0px var(--dark); }
+        .focus-text-box { padding: 40px; border: 1px solid #eee; border-radius: 20px; background: white; margin-top: 20px; }
+
+        .quality-section { background: var(--cream); padding: 100px 10%; }
+        .acc-card { background: white; border-radius: 15px; margin-bottom: 15px; border: 1px solid #e0e0e0; overflow: hidden; }
+        .acc-header { padding: 25px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.3s; }
+        .acc-content { max-height: 0; padding: 0 25px; overflow: hidden; transition: 0.5s ease; color: #666; }
+        .acc-card.active .acc-content { max-height: 200px; padding-bottom: 25px; }
+
+        .testimonials { padding: 100px 10%; background: var(--white); text-align: center; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
+        .testimonial-card { padding: 40px; background: var(--cream); border-radius: 20px; border: 1px solid #eee; transition: 0.3s; }
+        .testimonial-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+        .testimonial-card i { color: var(--gold); font-size: 2rem; margin-bottom: 20px; }
+        .testimonial-card p { font-style: italic; color: #555; line-height: 1.6; }
+        .testimonial-card h5 { margin-top: 20px; font-weight: 600; color: var(--dark); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
 
         .footer-main { background: var(--dark); color: #fff; padding: 100px 10% 40px; }
-        .footer-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; margin-bottom: 80px; }
+        .footer-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; margin-bottom: 80px; }
         
+        .contact-form { background: #111; padding: 40px; border-radius: 20px; border: 1px solid #222; }
+        .contact-form h3 { color: var(--gold); margin-bottom: 25px; font-size: 1.8rem; }
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 15px; background: #000; border: 1px solid #333; color: white; border-radius: 8px; outline: none; transition: 0.3s;
+        }
+        .submit-btn { width: 100%; padding: 15px; background: var(--gold); border: none; color: white; font-weight: bold; cursor: pointer; border-radius: 8px; text-transform: uppercase; letter-spacing: 2px; }
+
+        .footer-info h4 { color: var(--gold); margin-top: 30px; margin-bottom: 15px; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; }
+        .footer-info p { opacity: 0.7; line-height: 1.6; margin-bottom: 5px; font-size: 0.9rem; }
         .footer-bottom { border-top: 1px solid #222; padding-top: 40px; text-align: center; font-size: 0.7rem; opacity: 0.5; letter-spacing: 1px; }
-        .admin-link { color: inherit; text-decoration: none; cursor: pointer; }
 
         .whatsapp-float { position: fixed; width: 65px; height: 65px; bottom: 40px; right: 40px; z-index: 9999; }
 
-        /* --- ADMIN PANEL STYLE --- */
         #admin-panel {
-            position: fixed; top: 0; right: -400px; width: 380px; height: 100vh;
-            background: #fff; z-index: 10001; box-shadow: -5px 0 20px rgba(0,0,0,0.5);
-            transition: 0.5s; overflow-y: auto; padding: 25px; font-family: 'Inter', sans-serif; color: #333;
+            position: fixed; top: 0; right: -400px; width: 350px; height: 100vh;
+            background: #fff; z-index: 10001; box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+            transition: 0.4s; padding: 20px; overflow-y: auto; color: #333; font-family: sans-serif;
         }
         #admin-panel.open { right: 0; }
-        .admin-field { margin-bottom: 20px; }
-        .admin-field label { display: block; font-size: 11px; font-weight: bold; margin-bottom: 5px; color: var(--gold); text-transform: uppercase; }
-        .admin-field input, .admin-field textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9; }
-        .admin-btn { background: var(--gold); color: white; border: none; padding: 15px; width: 100%; cursor: pointer; margin-top: 10px; border-radius: 8px; font-weight: bold; }
-        
+        .admin-input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+
         @media (max-width: 900px) {
-            .footer-grid, .focus-section { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .focus-section { grid-template-columns: 1fr; padding: 60px 5%; }
+            .product-card { width: 260px; }
             .section-padding { padding: 60px 5%; }
-            .focus-img { height: 350px; }
-            header .logo { font-size: 1.1rem; }
-            .whatsapp-float { width: 50px; height: 50px; bottom: 20px; right: 20px; }
         }
     </style>
 </head>
 <body>
 
-    <a href="https://wa.me/243846384444" id="wa-link" class="whatsapp-float" target="_blank">
+    <a href="https://wa.me/243846384444" id="wa-button" class="whatsapp-float" target="_blank">
         <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
     </a>
 
     <header id="navbar">
-        <div class="logo editable-text" data-key="siteName">KLAMM SHOP</div>
+        <div class="logo" id="site-logo">KLAMM SHOP</div>
         <nav><i class="ph ph-dots-nine" style="font-size: 2rem; cursor: pointer; color: white;"></i></nav>
     </header>
 
@@ -129,153 +153,129 @@
             <source src="https://player.vimeo.com/external/494451401.sd.mp4?s=541893c046e7f805a5a22830f0f354f386927909&profile_id=165&oauth2_token_id=57447761" type="video/mp4">
         </video>
         <div class="hero-content">
-            <h1 data-aos="zoom-in" class="editable-text" data-key="heroTitle">KLAMM SHOP</h1>
-            <p class="feminine-slogan editable-text" data-key="heroSlogan" data-aos="fade-up">Votre Oasis de beauté</p>
+            <p data-aos="fade-down" style="letter-spacing: 5px;">BIENVENUE CHEZ</p>
+            <h1 data-aos="zoom-in" id="hero-h1">KLAMM SHOP</h1>
+            <p class="feminine-slogan" data-aos="fade-up" id="hero-slogan">Votre Oasis de beauté</p>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div data-aos="fade-right">
+            <span class="subtitle">Découvrez nos gammes de produits</span>
+            <h2 class="section-title">L’alliance parfaite entre <br>beauté et confiance</h2>
+            <p style="max-width: 700px; line-height: 1.8;" id="intro-text">Chez KLAMM SHOP, chaque produit est pensé pour révéler la meilleure version de vous-même...</p>
+        </div>
+    </section>
+
+    <div class="carousel-container">
+        <div class="carousel-track-wrapper track-left">
+            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%2013.jpg" class="product-img"><div class="product-info"><h4>Luxe</h4><p>Détails Raffinés</p></div></div>
+            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%206.jpg" class="product-img"><div class="product-info"><h4>Éclat</h4><p>Teint Parfait</p></div></div>
+            <div class="product-card"><img src="https://raw.githubusercontent.com/keppler999/Photo-site-klamm22/20d3b7618d0b6d69b1a4303d56be6f53af3e199f/image%2011.jpg" class="product-img"><div class="product-info"><h4>Perfection</h4><p>Soin Intense</p></div></div>
+        </div>
+    </div>
+        <section class="focus-section">
+        <div class="focus-img-wrapper" data-aos="fade-right">
+            <img src="https://raw.githubusercontent.com/keppler999/assets-klamm-kin/0ae0b1af65be8a18bccf11ff9eafc38eb83b8172/image%206.jpg" class="focus-img" alt="Perruque">
+        </div>
+        <div data-aos="fade-left">
+            <span class="subtitle">Perruques naturelles</span>
+            <h2 class="section-title">Élégance de KLAMM SHOP</h2>
+            <div class="focus-text-box">
+                <p>Nos perruques naturelles offrent un rendu réaliste et sophistiqué :</p>
+                <ul style="list-style:none; margin: 20px 0;">
+                    <li style="margin-bottom: 10px;"><i class="ph ph-sparkles" style="color:var(--gold); margin-right: 10px;"></i> Aspect naturel et douceur</li>
+                </ul>
+            </div>
         </div>
     </section>
 
     <footer class="footer-main">
         <div class="footer-grid">
             <div class="footer-info">
-                <div class="logo editable-text" data-key="siteName">KLAMM SHOP</div>
-                <p class="editable-text" data-key="footerDesc">Depuis 2012, nous sublimons votre beauté avec exigence.</p>
-                <h4>Nos Points de vente</h4>
-                <div class="editable-text" data-key="addressHtml">
-                    <p><strong>GB :</strong> Promenade 2, Croisement avenue OUA/MASSAMBA<br>Tél : +243 817 227 777</p>
-                </div>
+                <div class="logo">KLAMM SHOP</div>
+                <h4>Points de vente</h4>
+                <p id="addr-1"><strong>GB :</strong> Promenade 2, Croisement OUA/MASSAMBA</p>
             </div>
             <div class="contact-form">
-                <h3 class="editable-text" data-key="contactTitle">Écrivez-nous</h3>
-                <form>
-                    <div class="form-group"><input type="text" placeholder="Nom complet"></div>
-                    <div class="form-group"><textarea rows="3" placeholder="Message"></textarea></div>
-                    <button type="submit" class="submit-btn">Envoyer</button>
-                </form>
+                <h3>Écrivez-nous</h3>
+                <form><div class="form-group"><input type="text" placeholder="Nom complet"></div><button type="submit" class="submit-btn">Envoyer</button></form>
             </div>
         </div>
         <div class="footer-bottom">
-            &copy; <span class="editable-text" data-key="siteName">KLAMM SHOP</span> since 2012, by 
-            <span class="admin-link" onclick="openAdmin()">SPIRALE AGENCE</span>
+            &copy; 2026 <span style="cursor: pointer;" onclick="checkAdmin()">klammshops by SPIRALE AGENCE</span>
         </div>
     </footer>
 
     <div id="admin-panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
-            <h2 style="font-family:'Playfair Display';">Gestion Site</h2>
-            <i class="ph ph-x" style="cursor:pointer; font-size:1.5rem;" onclick="closeAdmin()"></i>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>Gestion SPIRALE</h3>
+            <button onclick="document.getElementById('admin-panel').classList.remove('open')" style="border:none; background:none; cursor:pointer; font-size:1.5rem;">&times;</button>
         </div>
-        
-        <div class="admin-field">
-            <label>GitHub Token (Gist)</label>
-            <input type="password" id="gist-token-input" placeholder="ghp_xxxx">
-        </div>
-
-        <div id="dynamic-fields"></div>
-
-        <button class="admin-btn" onclick="saveData()">Mettre à jour le site</button>
-        <button class="admin-btn" style="background:#000; margin-top:5px;" onclick="changePassword()">Modifier mot de passe</button>
+        <hr style="margin:15px 0;">
+        <label>Token Gist</label><input type="password" id="gist-token" class="admin-input">
+        <label>Nom du site</label><input type="text" id="edit-site-name" class="admin-input">
+        <label>Slogan Hero</label><input type="text" id="edit-slogan" class="admin-input">
+        <label>Intro Texte</label><textarea id="edit-intro" class="admin-input" rows="4"></textarea>
+        <button onclick="saveToGist()" style="width:100%; padding:15px; background:var(--gold); color:white; border:none; cursor:pointer; font-weight:bold;">SAUVEGARDER</button>
+        <button onclick="updatePass()" style="margin-top:10px; width:100%; background:#000; color:#fff; border:none; cursor:pointer; font-size:10px;">Changer Code (Admin)</button>
     </div>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init({ duration: 1000, once: false });
-
-        let siteData = {
-            siteName: "KLAMM SHOP",
-            heroTitle: "KLAMM SHOP",
-            heroSlogan: "Votre Oasis de beauté",
-            footerDesc: "Depuis 2012, nous sublimons votre beauté.",
-            addressHtml: "<p>GB : Promenade 2... Tél : +243...</p>",
-            whatsapp: "243846384444",
-            contactTitle: "Écrivez-nous"
-        };
-
-        const GIST_ID = "ed78d2e2f5caa0b54c43ebe2d7c87f42";
-        
-        // Initialisation mot de passe si vide
-        if(!localStorage.getItem('admin_pass')) localStorage.setItem('admin_pass', '0000');
-
-        async function loadData() {
-            try {
-                const res = await fetch(`https://api.github.com/gists/${GIST_ID}`);
-                const gist = await res.json();
-                siteData = JSON.parse(gist.files["klamm_data.json"].content);
-                renderSite();
-            } catch (e) { renderSite(); }
-        }
-
-        function renderSite() {
-            document.querySelectorAll('.editable-text').forEach(el => {
-                const key = el.getAttribute('data-key');
-                if(siteData[key]) el.innerHTML = siteData[key];
-            });
-            document.getElementById('wa-link').href = `https://wa.me/${siteData.whatsapp}`;
-        }
-
-        function openAdmin() {
-            const pass = localStorage.getItem('admin_pass');
-            const input = prompt("Mot de passe SPIRALE AGENCE :");
-            if(input === pass) {
-                document.getElementById('admin-panel').classList.add('open');
-                buildAdminForm();
-            } else { alert("Accès non autorisé."); }
-        }
-
-        function closeAdmin() {
-            document.getElementById('admin-panel').classList.remove('open');
-        }
-
-        function buildAdminForm() {
-            const container = document.getElementById('dynamic-fields');
-            container.innerHTML = "";
-            document.getElementById('gist-token-input').value = localStorage.getItem('klamm_token') || "";
-
-            for(let key in siteData) {
-                const div = document.createElement('div');
-                div.className = "admin-field";
-                div.innerHTML = `
-                    <label>${key}</label>
-                    ${key.length > 15 ? `<textarea id="input-${key}">${siteData[key]}</textarea>` : `<input type="text" id="input-${key}" value="${siteData[key]}">`}
-                `;
-                container.appendChild(div);
-            }
-        }
-
-        async function saveData() {
-            const token = document.getElementById('gist-token-input').value;
-            if(!token) return alert("Token requis.");
-            localStorage.setItem('klamm_token', token);
-
-            for(let key in siteData) {
-                siteData[key] = document.getElementById(`input-${key}`).value;
-            }
-
-            const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
-                method: 'PATCH',
-                headers: { 'Authorization': `token ${token}` },
-                body: JSON.stringify({
-                    files: { "klamm_data.json": { content: JSON.stringify(siteData, null, 2) } }
-                })
-            });
-
-            if(res.ok) { alert("Site mis à jour !"); location.reload(); }
-            else { alert("Erreur GitHub (Vérifiez le token)"); }
-        }
-
-        function changePassword() {
-            const newP = prompt("Nouveau mot de passe :");
-            if(newP) {
-                localStorage.setItem('admin_pass', newP);
-                alert("Mot de passe mis à jour.");
-            }
-        }
-
         window.onscroll = function() {
             const nav = document.getElementById('navbar');
             if (window.pageYOffset > 50) nav.classList.add("scrolled");
             else nav.classList.remove("scrolled");
         };
 
+        const GIST_ID = "ed78d2e2f5caa0b54c43ebe2d7c87f42";
+        if(!localStorage.getItem('admin_pass')) localStorage.setItem('admin_pass', '0000');
+
+        function checkAdmin() {
+            const p = prompt("Code SPIRALE AGENCE :");
+            if(p === localStorage.getItem('admin_pass')) {
+                document.getElementById('admin-panel').classList.add('open');
+                document.getElementById('edit-site-name').value = document.getElementById('site-logo').innerText;
+                document.getElementById('edit-slogan').value = document.getElementById('hero-slogan').innerText;
+                document.getElementById('edit-intro').value = document.getElementById('intro-text').innerText;
+            } else { alert("Accès refusé"); }
+        }
+
+        async function saveToGist() {
+            const token = document.getElementById('gist-token').value;
+            if(!token) return alert("Token requis");
+            const data = {
+                siteName: document.getElementById('edit-site-name').value,
+                slogan: document.getElementById('edit-slogan').value,
+                intro: document.getElementById('edit-intro').value
+            };
+            const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
+                method: 'PATCH',
+                headers: { 'Authorization': `token ${token}` },
+                body: JSON.stringify({ files: { "klamm_data.json": { content: JSON.stringify(data) } } })
+            });
+            if(res.ok) { alert("Mis à jour !"); location.reload(); }
+        }
+
+        async function loadData() {
+            try {
+                const res = await fetch(`https://api.github.com/gists/${GIST_ID}`);
+                const gist = await res.json();
+                const d = JSON.parse(gist.files["klamm_data.json"].content);
+                if(d.siteName) {
+                    document.getElementById('site-logo').innerText = d.siteName;
+                    document.getElementById('hero-h1').innerText = d.siteName;
+                    document.getElementById('hero-slogan').innerText = d.slogan;
+                    document.getElementById('intro-text').innerText = d.intro;
+                }
+            } catch(e) {}
+        }
+        function updatePass() {
+            const n = prompt("Nouveau code :");
+            if(n) { localStorage.setItem('admin_pass', n); alert("Code mis à jour !"); }
+        }
         loadData();
     </script>
 </body>
